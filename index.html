@@ -179,6 +179,14 @@ nav{background:#111}nav .cta{background:#e3242b;color:#fff}
 .fig{border-top-color:#111!important}.fig:nth-child(2){border-top-color:#e3242b!important}
 .tl time{color:#111}.tl li.hot time{color:#d41920}
 footer{background:#111;color:#bdbdbd}
+.firmaqua{display:none}
+@media(max-width:960px){
+.firmaqua{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin-top:26px;border:0;border-radius:14px;background:#e3242b;color:#fff;font:900 24px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(227,36,43,.35)}
+.firmaqua:active{transform:translateY(1px)}
+.sheet{display:none}.sheet.aperto{display:block}
+.hero .wrap{gap:0}.sheet.aperto{margin-top:24px}
+}
+
 .num small,.meter .note,.brand small{color:#bdbdbd}
 </style>
 </head>
@@ -203,6 +211,7 @@ footer{background:#111;color:#bdbdbd}
       <span class="kicker">Raccolta firme · Reggello</span>
       <h1>Dirigenti comunali: una spesa inutile. Fermiamoli.</h1>
       <div class="punch"><span class="pnum">€ 473.398</span><span class="plab">pagati per due dirigenti dal 2024.<br>E ora li vogliono a vita.</span></div>
+      <button type="button" class="firmaqua" id="firmaQua">FIRMA QUA</button>
       <div class="meter" aria-live="polite">
         <div class="num"><span id="count">—</span><small>firme</small></div>
         <div class="bar"><i id="barFill"></i></div>
@@ -210,7 +219,7 @@ footer{background:#111;color:#bdbdbd}
       </div>
     </div>
 
-    <div class="sheet">
+    <div class="sheet" id="sheet">
       <div class="flag" aria-hidden="true"><i></i><i style="background:#e8e8e8"></i><i></i></div>
       <div id="formBox">
         <h2>Metti la tua firma</h2>
@@ -480,6 +489,11 @@ const testo = "Reggello ha pagato oltre 470 mila euro per due dirigenti comunali
 $("shWa").href = "https://wa.me/?text=" + encodeURIComponent(testo + url);
 $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
 $("shCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); $("shCopy").textContent = "Link copiato"; } catch (e) { $("shCopy").textContent = url; } });
+
+const fq = $("firmaQua");
+function apriModulo(e){ const sh = $("sheet"); if (getComputedStyle(fq).display === "none") return; if (e) e.preventDefault(); sh.classList.add("aperto"); fq.style.display = "none"; sh.scrollIntoView({behavior:"smooth", block:"start"}); setTimeout(() => $("nome").focus({preventScroll:true}), 400); }
+fq.addEventListener("click", apriModulo);
+document.querySelectorAll('a[href="#firma"]').forEach(a => a.addEventListener("click", apriModulo));
 }
 </script>
 </body>
