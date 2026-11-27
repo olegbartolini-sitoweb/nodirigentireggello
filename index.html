@@ -6,11 +6,11 @@
 <title>Raccolta firme: no ai dirigenti a Reggello</title>
 <meta name="description" content="Raccolta firme di Fratelli d'Italia Reggello contro la proroga e la stabilizzazione dei dirigenti comunali: una spesa inutile per il nostro Comune.">
 <meta property="og:title" content="Dirigenti a Reggello: fermiamoli">
-<meta property="og:description" content="Quasi 200 mila euro spesi in più dal 2024, e ora li vogliono rendere permanenti. Aderisci alla raccolta firme di Fratelli d'Italia Reggello.">
+<meta property="og:description" content="Oltre 470 mila euro pagati per due dirigenti comunali dal 2024, e ora li vogliono rendere permanenti. Aderisci alla raccolta firme di Fratelli d'Italia Reggello.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nodirigentireggello.netlify.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: denuncia politica documentata: diretta, ferma, ogni numero con il suo atto
    IDEA: il fascicolo dell'opposizione: titolo da manifesto, numeri da bilancio, cronologia degli atti
@@ -153,7 +153,7 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
 @media(max-width:960px){.xgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.xrow{grid-template-columns:minmax(0,1fr)}.yb{grid-template-columns:2.8em minmax(0,1fr);}.yv{grid-column:2;text-align:left}}
 .punch{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-top:26px}
-.pnum{font-family:Archivo;font-weight:900;font-size:clamp(54px,8.5vw,100px);line-height:.9;color:#fff;white-space:nowrap;text-shadow:0 3px 0 var(--red)}
+.pnum{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;font-size:clamp(60px,9vw,108px);line-height:.95;color:#fff;white-space:nowrap;letter-spacing:.01em;font-variant-numeric:lining-nums;border-bottom:6px solid var(--red);padding-bottom:6px}
 .plab{font-family:Archivo;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;color:#dce7fb}
 .intro .lead{color:var(--ink);font-size:20px;max-width:60ch}
 .intro .alert{border-left:4px solid var(--red);background:var(--soft);padding:14px 16px;font-size:17px;max-width:44em;margin-top:6px}
@@ -182,7 +182,7 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
     <div>
       <span class="kicker">Raccolta firme · Reggello</span>
       <h1>Dirigenti comunali: una spesa inutile. Fermiamoli.</h1>
-      <div class="punch"><span class="pnum">€ 195.689</span><span class="plab">spesi in più dal 2024.<br>E ora li vogliono a vita.</span></div>
+      <div class="punch"><span class="pnum">€ 473.398</span><span class="plab">pagati per due dirigenti dal 2024.<br>E ora li vogliono a vita.</span></div>
       <div class="meter" aria-live="polite">
         <div class="num"><span id="count">—</span><small>firme</small></div>
         <div class="bar"><i id="barFill"></i></div>
@@ -456,7 +456,7 @@ $("form").addEventListener("submit", async e => {
 });
 
 const url = CONFIG.urlSito || location.href.split("#")[0];
-const testo = "Con i dirigenti comunali Reggello ha speso quasi 200 mila euro in più dal 2024, e ora li vogliono rendere permanenti. Io ho firmato per fermarli, firma anche tu: ";
+const testo = "Reggello ha pagato oltre 470 mila euro per due dirigenti comunali dal 2024, e ora li vogliono rendere permanenti. Io ho firmato per fermarli, firma anche tu: ";
 $("shWa").href = "https://wa.me/?text=" + encodeURIComponent(testo + url);
 $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
 $("shCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); $("shCopy").textContent = "Link copiato"; } catch (e) { $("shCopy").textContent = url; } });
