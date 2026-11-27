@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dirigenti a Reggello: fermiamoli</title>
+<title>Raccolta firme: no ai dirigenti a Reggello</title>
 <meta name="description" content="Raccolta firme di Fratelli d'Italia Reggello contro la proroga e la stabilizzazione dei dirigenti comunali: una spesa inutile per il nostro Comune.">
 <meta property="og:title" content="Dirigenti a Reggello: fermiamoli">
-<meta property="og:description" content="Quasi 200 mila euro spesi in più dal 2024, e ora li vogliono rendere permanenti. Firma la petizione di Fratelli d'Italia Reggello.">
+<meta property="og:description" content="Quasi 200 mila euro spesi in più dal 2024, e ora li vogliono rendere permanenti. Aderisci alla raccolta firme di Fratelli d'Italia Reggello.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nodirigentireggello.netlify.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@ nav .cta{background:#fff;color:var(--blue);padding:9px 16px;border-radius:4px}
 .hero .lead{color:#dce7fb;margin-top:18px}
 .hero .by{color:#fff;font-weight:600;font-size:16px}
 .alert{margin-top:22px;border-left:4px solid var(--red);background:rgba(255,255,255,.08);padding:14px 16px;font-size:17px;max-width:40em}
-.alert b{color:#fff}
+
 .meter{margin-top:26px;max-width:480px}
 .num{font-family:Archivo;font-weight:900;font-size:clamp(42px,6vw,62px);line-height:1;white-space:nowrap}
 .num small{font-size:19px;font-weight:600;color:#cfe0ff;margin-left:8px}
@@ -152,6 +152,12 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
 .how{margin-top:28px;max-width:860px;border-top:1px solid var(--line)}
 @media(max-width:960px){.xgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.xrow{grid-template-columns:minmax(0,1fr)}.yb{grid-template-columns:2.8em minmax(0,1fr);}.yv{grid-column:2;text-align:left}}
+.punch{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-top:26px}
+.pnum{font-family:Archivo;font-weight:900;font-size:clamp(54px,8.5vw,100px);line-height:.9;color:#fff;white-space:nowrap;text-shadow:0 3px 0 var(--red)}
+.plab{font-family:Archivo;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;color:#dce7fb}
+.intro .lead{color:var(--ink);font-size:20px;max-width:60ch}
+.intro .alert{border-left:4px solid var(--red);background:var(--soft);padding:14px 16px;font-size:17px;max-width:44em;margin-top:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:960px){.hero .wrap,.now .grid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}nav .wrap a:not(.cta){display:none}body{font-size:16px}.figs{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr);gap:4px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
@@ -165,7 +171,7 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
     <a href="#numeri">I numeri</a>
     <a href="#ora">Cosa succede ora</a>
     <a href="#cronologia">Cronologia</a>
-    <a href="#petizione">La petizione</a>
+    <a href="#richieste">Cosa chiediamo</a>
     <a class="cta" href="#firma">Firma ora</a>
   </div>
 </nav>
@@ -175,10 +181,8 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
   <div class="wrap">
     <div>
       <span class="kicker">Raccolta firme · Reggello</span>
-      <h1>I dirigenti comunali sono una spesa inutile. Fermiamoli.</h1>
-      <p class="lead">Dal 2024 Reggello paga due dirigenti a contratto circa 160 mila euro l’anno, in un Comune di circa 70 dipendenti dove i servizi sociali, il personale e la riscossione della TARI sono già gestiti fuori. Dal 2024 abbiamo speso <b>quasi 200 mila euro in più</b> di quanto sarebbe costato un Comune senza dirigenti. Adesso l’amministrazione vuole renderli permanenti.</p>
-      <div class="alert"><b>Dal 1° maggio 2027 due dirigenti a tempo indeterminato.</b> È scritto nella variazione di bilancio portata in consiglio a novembre 2026, a pochi mesi dalla fine del mandato del Sindaco.</div>
-      <div class="byrow"><span class="logo lg" data-logo>Simbolo<br>FdI</span><p class="by">Un’iniziativa di Fratelli d’Italia Reggello e del consigliere comunale Oleg Bartolini.</p></div>
+      <h1>Dirigenti comunali: una spesa inutile. Fermiamoli.</h1>
+      <div class="punch"><span class="pnum">€ 195.689</span><span class="plab">spesi in più dal 2024.<br>E ora li vogliono a vita.</span></div>
       <div class="meter" aria-live="polite">
         <div class="num"><span id="count">—</span><small>firme</small></div>
         <div class="bar"><i id="barFill"></i></div>
@@ -189,7 +193,7 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
     <div class="sheet">
       <div class="flag" aria-hidden="true"><i></i><i style="background:#e8e8e8"></i><i></i></div>
       <div id="formBox">
-        <h2>Firma la petizione</h2>
+        <h2>Metti la tua firma</h2>
         <p class="sub">Basta un minuto. I campi con <span class="req">*</span> sono obbligatori.</p>
         <form id="form" novalidate>
           <div class="row">
@@ -205,14 +209,14 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
           </div>
           <label class="hp" aria-hidden="true">Non compilare<input type="text" id="sito" tabindex="-1" autocomplete="off"></label>
           <label class="check"><input type="checkbox" id="privacy" required><span>Ho letto l’<a href="#privacy">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per questa raccolta firme. <span class="req">*</span></span></label>
-          <label class="check"><input type="checkbox" id="news"><span>Voglio ricevere aggiornamenti sulla petizione da Fratelli d’Italia Reggello.</span></label>
+          <label class="check"><input type="checkbox" id="news"><span>Voglio ricevere aggiornamenti sulla raccolta firme da Fratelli d’Italia Reggello.</span></label>
           <button class="submit" id="submit" type="submit">Firmo: fermiamo i dirigenti</button>
           <div class="msg" id="msg" role="status"></div>
         </form>
       </div>
       <div class="done" id="doneBox" hidden>
         <h2>Grazie, la tua firma è registrata</h2>
-        <p>Ora aiutaci a far arrivare la petizione a tutta Reggello.</p>
+        <p>Ora aiutaci a far arrivare la raccolta firme a tutta Reggello.</p>
         <div class="share">
           <a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
           <a id="shFb" href="#" target="_blank" rel="noopener">Facebook</a>
@@ -224,6 +228,15 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
 </header>
 
 <main>
+  <section class="band intro" aria-labelledby="h-intro">
+    <div class="wrap">
+      <h2 id="h-intro" class="vh">Perché firmare</h2>
+      <p class="lead">Dal 2024 Reggello paga due dirigenti a contratto circa 160 mila euro l’anno, in un Comune di circa 70 dipendenti dove i servizi sociali, il personale e la riscossione della TARI sono già gestiti fuori. Rispetto a un Comune senza dirigenti abbiamo speso quasi 200 mila euro in più. Adesso l’amministrazione vuole renderli permanenti.</p>
+      <div class="alert"><b>Dal 1° maggio 2027 due dirigenti a tempo indeterminato.</b> È scritto nella variazione di bilancio portata in consiglio a novembre 2026, a pochi mesi dalla fine del mandato del Sindaco.</div>
+      <div class="byrow"><span class="logo lg" data-logo>Simbolo<br>FdI</span><p class="by">Un’iniziativa di Fratelli d’Italia Reggello e del consigliere comunale Oleg Bartolini.</p></div>
+    </div>
+  </section>
+
   <section class="band extra" id="inpiu" aria-labelledby="h-extra">
     <div class="wrap">
       <span class="kicker">Il conto per i cittadini</span>
@@ -314,9 +327,9 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
     </div>
   </section>
 
-  <section class="band now" id="petizione" aria-labelledby="h-pet">
+  <section class="band now" id="richieste" aria-labelledby="h-pet">
     <div class="doc">
-      <h2 id="h-pet">Il testo della petizione</h2>
+      <h2 id="h-pet">Cosa chiediamo con la raccolta firme</h2>
       <p class="to">Al Sindaco del Comune di Reggello<br>Alla Giunta comunale<br>Al Presidente del Consiglio comunale</p>
       <p>Noi sottoscritti riteniamo che la dirigenza introdotta nel Comune di Reggello sia una spesa inutile per un ente delle nostre dimensioni, e chiediamo:</p>
       <ol>
@@ -329,7 +342,7 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
       </ol>
       <p>Le firme saranno consegnate al Sindaco e presentate in consiglio comunale dal consigliere Oleg Bartolini.</p>
       <div class="byrow"><span class="logo lg" data-logo>Simbolo<br>FdI</span><p class="sign">Fratelli d’Italia Reggello · Oleg Bartolini, capogruppo in consiglio comunale</p></div>
-      <a class="back" href="#firma">Firma la petizione ↑</a>
+      <a class="back" href="#firma">Firma anche tu ↑</a>
     </div>
   </section>
 
@@ -358,8 +371,8 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
       <details><summary>È un attacco alle persone che fanno i dirigenti?</summary><p>No. Contestiamo una scelta politica e organizzativa, non chi ricopre gli incarichi. Per questo sul sito non trovi nomi, solo ruoli e cifre.</p></details>
       <details><summary>Ma il Comune non ha bisogno di dirigenti per il PNRR?</summary><p>È la motivazione data dal Sindaco nel 2024. I progetti PNRR si chiudono nel 2026, mentre i concorsi riguardano posti a tempo indeterminato dal 2027: la motivazione non regge più. Avevamo proposto piuttosto un ufficio dedicato ai bandi e più personale operativo.</p></details>
       <details><summary>Chi può firmare? Posso firmare due volte?</summary><p>Chiunque abbia a cuore Reggello. Chiediamo la residenza per contare quante firme arrivano dai reggellesi. Ogni email vale una sola firma.</p></details>
-      <details><summary>Il mio nome sarà pubblicato?</summary><p>No. Sul sito compare solo il totale. L’elenco dei firmatari viene consegnato soltanto al Comune insieme alla petizione.</p></details>
-      <details><summary>Che valore ha la firma online?</summary><p>È una petizione politica: misura quanti cittadini chiedono di fermare questa scelta. Accanto alla raccolta online organizzeremo banchetti per firmare anche su carta.</p></details>
+      <details><summary>Il mio nome sarà pubblicato?</summary><p>No. Sul sito compare solo il totale. L’elenco dei firmatari viene consegnato soltanto al Comune insieme alla raccolta firme.</p></details>
+      <details><summary>Che valore ha la firma online?</summary><p>È una raccolta firme politica: misura quanti cittadini chiedono di fermare questa scelta. Accanto alla raccolta online organizzeremo banchetti per firmare anche su carta.</p></details>
     </div>
   </section>
 
@@ -368,9 +381,9 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
       <h2 id="h-priv">Informativa sulla privacy</h2>
       <p>Ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR), ti informiamo che:</p>
       <p><strong>Titolare del trattamento:</strong> <span id="ctrl"></span>, contattabile all’indirizzo <span id="ctrlMail"></span>.</p>
-      <p><strong>Dati e finalità:</strong> nome, cognome, email, residenza e, se indicata, frazione, trattati solo per raccogliere e consegnare le firme al Comune di Reggello e, se lo hai chiesto, per inviarti aggiornamenti sulla petizione.</p>
+      <p><strong>Dati e finalità:</strong> nome, cognome, email, residenza e, se indicata, frazione, trattati solo per raccogliere e consegnare le firme al Comune di Reggello e, se lo hai chiesto, per inviarti aggiornamenti sulla raccolta firme.</p>
       <p><strong>Base giuridica:</strong> il tuo consenso (art. 6, par. 1, lett. a GDPR), revocabile in qualsiasi momento scrivendo al titolare.</p>
-      <p><strong>Conservazione:</strong> per il tempo necessario alla raccolta e alla consegna, e comunque non oltre 12 mesi dalla chiusura della petizione.</p>
+      <p><strong>Conservazione:</strong> per il tempo necessario alla raccolta e alla consegna, e comunque non oltre 12 mesi dalla chiusura della raccolta firme.</p>
       <p><strong>Comunicazione:</strong> i dati non sono diffusi né ceduti a terzi e non vengono usati per altre attività di partito senza un tuo consenso specifico; l’elenco dei firmatari è consegnato solo al Comune di Reggello.</p>
       <p><strong>Diritti:</strong> accesso, rettifica, cancellazione, limitazione e opposizione (artt. 15–21 GDPR); reclamo al Garante per la protezione dei dati personali.</p>
     </div>
@@ -379,7 +392,7 @@ i.base,.sw.base{background:#8a96ad}i.more,.sw.more{background:var(--red)}
 
 <footer class="band">
   <div class="wrap">
-    <span>Petizione promossa da Fratelli d’Italia Reggello e dal consigliere comunale Oleg Bartolini</span>
+    <span>Raccolta firme promossa da Fratelli d’Italia Reggello e dal consigliere comunale Oleg Bartolini</span>
     <span>Contatti: <span id="footMail"></span></span>
   </div>
 </footer>
