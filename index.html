@@ -71,7 +71,7 @@ nav .cta{background:#fff;color:var(--blue);padding:9px 16px;border-radius:4px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 label{display:block;font-weight:600;font-size:15px;margin:0 0 12px}
 .req{color:var(--redT)}
-input[type=text],input[type=email],select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:11px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=email],input[type=tel],select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:11px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.4}
 .check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
@@ -229,12 +229,15 @@ footer{background:#111;color:#bdbdbd}
             <label>Nome <span class="req">*</span><input type="text" id="nome" autocomplete="given-name" required maxlength="60"></label>
             <label>Cognome <span class="req">*</span><input type="text" id="cognome" autocomplete="family-name" required maxlength="60"></label>
           </div>
-          <label>Email <span class="req">*</span><input type="email" id="email" autocomplete="email" required maxlength="120" inputmode="email"></label>
+          <div class="row">
+            <label>Telefono <span class="req">*</span><input type="tel" id="telefono" autocomplete="tel" required maxlength="20" inputmode="tel" placeholder="es. 333 1234567"></label>
+            <label>Email <span class="req">*</span><input type="email" id="email" autocomplete="email" required maxlength="120" inputmode="email"></label>
+          </div>
           <div class="row">
             <label>Residenza <span class="req">*</span>
               <select id="residenza" required><option value="">Scegli…</option><option>Reggello</option><option>Altro comune</option></select>
             </label>
-            <label>Frazione<select id="frazione"><option value="">Facoltativo</option></select></label>
+            <label>Frazione <span class="req" id="frazReq" hidden>*</span><select id="frazione"><option value="">Scegli…</option></select></label>
           </div>
           <label class="hp" aria-hidden="true">Non compilare<input type="text" id="sito" tabindex="-1" autocomplete="off"></label>
           <label class="check"><input type="checkbox" id="privacy" required><span>Ho letto l’<a href="#privacy">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per questa raccolta firme. <span class="req">*</span></span></label>
@@ -410,7 +413,7 @@ footer{background:#111;color:#bdbdbd}
       <h2 id="h-priv">Informativa sulla privacy</h2>
       <p>Ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR), ti informiamo che:</p>
       <p><strong>Titolare del trattamento:</strong> <span id="ctrl"></span>, contattabile all’indirizzo <span id="ctrlMail"></span>.</p>
-      <p><strong>Dati e finalità:</strong> nome, cognome, email, residenza e, se indicata, frazione, trattati solo per raccogliere e consegnare le firme al Comune di Reggello e, se lo hai chiesto, per inviarti aggiornamenti sulla raccolta firme.</p>
+      <p><strong>Dati e finalità:</strong> nome, cognome, numero di telefono, email, residenza e frazione, trattati solo per raccogliere e consegnare le firme al Comune di Reggello e, se lo hai chiesto, per inviarti aggiornamenti sulla raccolta firme.</p>
       <p><strong>Base giuridica:</strong> il tuo consenso (art. 6, par. 1, lett. a GDPR), revocabile in qualsiasi momento scrivendo al titolare.</p>
       <p><strong>Conservazione:</strong> per il tempo necessario alla raccolta e alla consegna, e comunque non oltre 12 mesi dalla chiusura della raccolta firme.</p>
       <p><strong>Comunicazione:</strong> i dati non sono diffusi né ceduti a terzi e non vengono usati per altre attività di partito senza un tuo consenso specifico; l’elenco dei firmatari è consegnato solo al Comune di Reggello.</p>
@@ -444,7 +447,7 @@ const $ = id => document.getElementById(id);
 const fr = $("frazione");
 FRAZIONI.forEach(f => { const o = document.createElement("option"); o.textContent = f; fr.appendChild(o); });
 fr.disabled = true;
-$("residenza").addEventListener("change", e => { fr.disabled = e.target.value !== "Reggello"; if (fr.disabled) fr.value = ""; });
+$("residenza").addEventListener("change", e => { fr.disabled = e.target.value !== "Reggello"; $("frazReq").hidden = fr.disabled; if (fr.disabled) fr.value = ""; });
 
 if (CONFIG.logo) document.querySelectorAll("[data-logo]").forEach(l => { const img = document.createElement("img"); img.src = CONFIG.logo; img.alt = "Fratelli d’Italia"; l.textContent = ""; l.style.border = "0"; l.appendChild(img); });
 $("goal").textContent = CONFIG.obiettivo.toLocaleString("it-IT");
@@ -465,12 +468,14 @@ function say(kind, text){ msg.className = "msg " + kind; msg.textContent = text;
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const data = { nome: $("nome").value.trim(), cognome: $("cognome").value.trim(), email: $("email").value.trim().toLowerCase(),
+  const data = { nome: $("nome").value.trim(), cognome: $("cognome").value.trim(), email: $("email").value.trim().toLowerCase(), telefono: $("telefono").value.replace(/[^\d+]/g, ""),
     residenza: $("residenza").value, frazione: fr.value, aggiornamenti: $("news").checked ? "sì" : "no", sito: $("sito").value };
   if (data.sito) return;
   if (!data.nome || !data.cognome) return say("err", "Inserisci nome e cognome.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) return say("err", "Controlla l’indirizzo email.");
+  if (!/^\+?\d{8,15}$/.test(data.telefono)) return say("err", "Controlla il numero di telefono.");
   if (!data.residenza) return say("err", "Indica il comune di residenza.");
+  if (data.residenza === "Reggello" && !data.frazione) return say("err", "Indica la tua frazione.");
   if (!$("privacy").checked) return say("err", "Per firmare devi accettare l’informativa sulla privacy.");
   if (!CONFIG.endpoint) return say("info", "Anteprima: la firma non è stata salvata. La raccolta si attiva quando il sito viene collegato al foglio delle firme.");
   const btn = $("submit"); btn.disabled = true; btn.textContent = "Invio in corso…";
