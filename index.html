@@ -198,7 +198,7 @@ footer{background:#111;color:#bdbdbd}
 .why .big{font-size:clamp(30px,3.2vw,40px);color:#e3242b;white-space:normal;line-height:1.05}.why h3{margin-top:10px}.why .fig{border-top-color:#111!important}
 .extra .xbig{color:#e3242b}
 .hero .pnum{font-size:clamp(46px,7.6vw,96px)}.oltre{display:block;font-size:.42em;line-height:1;margin-bottom:4px;color:#fff;letter-spacing:.02em}
-.goalok{display:inline-block;margin:6px 0 4px;padding:4px 10px;border-radius:6px;background:#1fa855;color:#fff;font-weight:800;font-size:15px}.goalok[hidden]{display:none}.goalok.pulse{background:#e3242b;font-size:18px;padding:6px 12px}
+.goalok{display:inline-block;margin:6px 0 4px;padding:4px 10px;border-radius:6px;background:#1fa855;color:#fff;font-weight:800;font-size:15px}.goalok[hidden]{display:none}.note.goal{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:8px 14px;border:2px solid #e3242b;border-radius:10px;color:#fff!important;font-size:16px}.note.goal span{font-weight:600;color:#ddd}.note.goal b{font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;color:#fff}.goalok.pulse{background:#e3242b;font-size:18px;padding:6px 12px}
 @media (prefers-reduced-motion:no-preference){.goalok.pulse{animation:pulsa .6s ease 3}@keyframes pulsa{50%{transform:scale(1.08)}}}
 .bar i.full{background:#1fa855!important}
 .firmaqua{display:none}
@@ -405,13 +405,13 @@ function showCount(real){
   $("count").textContent = fmt(n);
   clearTimeout(goalTimer);
   const settle = () => {
-    if (reached > 0) { ok.hidden = false; ok.textContent = "✓ Obiettivo " + fmt(reached) + " firme raggiunto"; }
-    note.textContent = (reached > 0 ? "Nuovo obiettivo: " : "Obiettivo: ") + fmt(goal) + " firme";
+    ok.hidden = true; note.className = "note goal";
+    note.innerHTML = ""; const lab = document.createElement("span"); lab.textContent = reached > 0 ? "Nuovo obiettivo" : "Obiettivo"; const val = document.createElement("b"); val.textContent = fmt(goal) + " firme"; note.append(lab, val);
     bar.classList.remove("full"); bar.style.width = pct + "%";
   };
   if (reached > 0 && reached !== shownGoal) {
     shownGoal = reached; ok.hidden = false; ok.textContent = "Obiettivo " + fmt(reached) + " firme raggiunto!";
-    ok.classList.add("pulse"); note.textContent = "Grazie a tutti!";
+    ok.classList.add("pulse"); note.className = "note"; note.textContent = "Grazie a tutti!";
     bar.classList.add("full"); bar.style.width = "100%";
     goalTimer = setTimeout(() => { ok.classList.remove("pulse"); bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = ""; settle(); }, 2600);
   } else settle();
