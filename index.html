@@ -195,6 +195,8 @@ footer{background:#111;color:#bdbdbd}
 .popskip{margin-top:12px;min-height:44px;border:0;background:none;color:#555;font:600 15px Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){.pop{align-items:flex-end;padding:0}.popbox{border-radius:20px 20px 0 0;max-width:none;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:no-preference){.pop:not([hidden]) .popbox{animation:popup .45s cubic-bezier(.2,1.2,.4,1)}@keyframes popup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}}
+.why .big{font-size:clamp(30px,3.2vw,40px);color:#e3242b;white-space:normal;line-height:1.05}.why h3{margin-top:10px}.why .fig{border-top-color:#111!important}
+.extra .xbig{color:#e3242b}
 .firmaqua{display:none}
 @media(max-width:960px){
 .firmaqua{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin-top:26px;border:0;border-radius:14px;background:#e3242b;color:#fff;font:900 24px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(227,36,43,.35)}
@@ -211,10 +213,8 @@ footer{background:#111;color:#bdbdbd}
 <nav aria-label="Navigazione principale">
   <div class="wrap">
     <div class="brand"><span class="logo" data-logo>Simbolo<br>FdI</span><span>Fratelli d’Italia<small>Reggello</small></span></div>
-    <a href="#inpiu">Quanto ci costa</a>
-    <a href="#numeri">I numeri</a>
-    <a href="#ora">Cosa succede ora</a>
-    <a href="#cronologia">Cronologia</a>
+    <a href="#perche">Perché no</a>
+    <a href="#costo">Quanto ci costano</a>
     <a href="#richieste">Cosa chiediamo</a>
     <a class="cta" href="#firma">Firma ora</a>
   </div>
@@ -270,148 +270,62 @@ footer{background:#111;color:#bdbdbd}
 </header>
 
 <main>
-  <section class="band intro" aria-labelledby="h-intro">
+  <section class="band" id="perche" aria-labelledby="h-perche">
     <div class="wrap">
-      <h2 id="h-intro" class="vh">Perché firmare</h2>
-      <p class="lead">Dal 2024 Reggello paga due dirigenti a contratto circa 160 mila euro l’anno, in un Comune di circa 70 dipendenti dove i servizi sociali, il personale e la riscossione della TARI sono già gestiti fuori. Rispetto a un Comune senza dirigenti abbiamo speso quasi 200 mila euro in più. Adesso l’amministrazione vuole renderli permanenti.</p>
-      <div class="alert"><b>Dal 1° maggio 2027 due dirigenti a tempo indeterminato.</b> È scritto nella variazione di bilancio portata in consiglio a novembre 2026, a pochi mesi dalla fine del mandato del Sindaco.</div>
+      <h2 id="h-perche">Perché diciamo no</h2>
+      <div class="figs why">
+        <div class="fig"><div class="big">70</div><h3>Un Comune piccolo</h3><p>Reggello ha circa 70 dipendenti in tutto. Un Comune di queste dimensioni non ha bisogno di dirigenti.</p></div>
+        <div class="fig"><div class="big">Cosa dirigono?</div><h3>I servizi sono già fuori</h3><p>Servizi sociali, ufficio del personale, appalti, informatica, sportello per le imprese, protezione civile: sono già gestiti in forma associata con altri Comuni o affidati all’esterno.</p></div>
+        <div class="fig"><div class="big">PNRR</div><h3>Erano per il PNRR, che è finito</h3><p>Ci hanno detto che servivano per i progetti del PNRR. Il PNRR è arrivato alla fine: devono finire anche loro.</p></div>
+        <div class="fig"><div class="big">Assurdo</div><h3>E invece li prorogano</h3><p>Invece di chiudere, l’amministrazione proroga gli incarichi e prepara i concorsi per assumere due dirigenti a tempo indeterminato dal 2027.</p></div>
+      </div>
       <div class="byrow"><span class="logo lg" data-logo>Simbolo<br>FdI</span><p class="by">Un’iniziativa di Fratelli d’Italia Reggello e del consigliere comunale Oleg Bartolini.</p></div>
     </div>
   </section>
 
-  <section class="band extra" id="inpiu" aria-labelledby="h-extra">
+  <section class="band extra" id="costo" aria-labelledby="h-costo">
     <div class="wrap">
-      <span class="kicker">Il conto per i cittadini</span>
-      <h2 id="h-extra">Quanto abbiamo speso in più con i dirigenti</h2>
+      <h2 id="h-costo">Quanto ci costano</h2>
       <div class="xgrid">
         <div>
-          <div class="xbig">€ 195.689</div>
-          <p class="xsub">spesi in più dal 2024 al 2026 rispetto a un Comune organizzato con i responsabili di servizio, come era Reggello prima della dirigenza.</p>
+          <div class="xbig">€ 473.398</div>
+          <p class="xsub">pagati per i due dirigenti dal 2024 a oggi.</p>
           <div class="xrow">
-            <div><b>€ 473.398</b><span>il costo totale dei due dirigenti in tre anni</span></div>
-            <div><b>≈ € 65.000</b><span>in più ogni anno, che diventerebbero permanenti con i concorsi a tempo indeterminato</span></div>
+            <div><b>≈ € 160.000</b><span>ogni anno, soldi dei cittadini di Reggello</span></div>
+            <div><b>Per sempre?</b><span>con le assunzioni a tempo indeterminato questa spesa diventerebbe fissa</span></div>
           </div>
         </div>
         <div>
-          <div class="ybars" role="list" aria-label="Costo annuo dei due dirigenti, diviso tra costo equivalente con responsabili di servizio e spesa in più">
-            <div class="yb" role="listitem"><span class="yl">2024</span><span class="yt"><i class="base" style="width:59%"></i><i class="more" style="width:38.4%"></i></span><span class="yv">+ € 62.741</span></div>
-            <div class="yb" role="listitem"><span class="yl">2025</span><span class="yt"><i class="base" style="width:58.6%"></i><i class="more" style="width:41.4%"></i></span><span class="yv">+ € 67.572</span></div>
-            <div class="yb" role="listitem"><span class="yl">2026</span><span class="yt"><i class="base" style="width:52.6%"></i><i class="more" style="width:40.1%"></i></span><span class="yv">+ € 65.375</span></div>
+          <div class="ybars" role="list" aria-label="Costo annuo dei due dirigenti">
+            <div class="yb" role="listitem"><span class="yl">2024</span><span class="yt"><i class="more" style="width:97.4%"></i></span><span class="yv">€ 159.005</span></div>
+            <div class="yb" role="listitem"><span class="yl">2025</span><span class="yt"><i class="more" style="width:100%"></i></span><span class="yv">€ 163.188</span></div>
+            <div class="yb" role="listitem"><span class="yl">2026</span><span class="yt"><i class="more" style="width:92.7%"></i></span><span class="yv">€ 151.205*</span></div>
           </div>
-          <p class="legend"><span class="sw base"></span>quanto sarebbero costate due posizioni da responsabile di servizio <span class="sw more"></span>la spesa in più per averne fatto dei dirigenti</p>
+          <p class="legend">Retribuzioni lorde dei due dirigenti, senza i contributi a carico del Comune. *Per il 2026 solo la parte fissa: il premio di risultato deve ancora essere pagato.</p>
         </div>
       </div>
-      <details class="how"><summary>Come abbiamo fatto il conto</summary>
-        <p>Per ogni anno abbiamo sommato quanto hanno percepito i due dirigenti a contratto (stipendio, indennità, retribuzione di posizione e di risultato, quota per l’interim del Settore finanziario) e lo abbiamo confrontato con il costo di due responsabili di servizio con la retribuzione di posizione più alta prevista nel Comune (15.000 €). Tutti i dati vengono dall’Allegato A all’accesso agli atti prot. 22997/2026.</p>
-        <p>È un calcolo prudente: le cifre sono lorde e non comprendono i contributi a carico del Comune, che fanno crescere il costo reale di circa un terzo; non comprendono la quota pagata al Segretario generale per aver diretto il Settore finanziario fino a maggio 2025; per il 2026 sono considerate solo le voci fisse, perché la retribuzione di risultato non è ancora stata liquidata.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="band" id="numeri" aria-labelledby="h-num">
-    <div class="wrap">
-      <h2 id="h-num">I numeri, atto per atto</h2>
-      <p class="lead">Tutte le cifre vengono dalla risposta del Segretario generale all’accesso agli atti del consigliere Bartolini (prot. 22997 del 16/09/2026). Sono retribuzioni lorde annue, senza i contributi a carico del Comune.</p>
-      <div class="figs">
-        <div class="fig"><div class="big">€ 322.192</div><p>pagati in due anni, 2024 e 2025, ai due dirigenti a contratto.</p><span class="src">Allegato A, accesso agli atti</span></div>
-        <div class="fig"><div class="big">quasi ×2</div><p>Un dirigente costa quasi il doppio di un responsabile di servizio (Elevata Qualificazione) dello stesso Comune.</p><span class="src">€ 88.582 contro € 45.492 nel 2025</span></div>
-        <div class="fig"><div class="big">+53%</div><p>L’indennità di posizione del dirigente Affari generali di Reggello rispetto al dirigente amministrativo di Figline e Incisa, Comune più grande del nostro.</p><span class="src">€ 30.000 contro € 19.589</span></div>
-        <div class="fig"><div class="big">3 proroghe</div><p>Da maggio 2025 il Settore finanziario non ha un dirigente titolare: lo copre un interim prorogato tre volte, fino al 31 dicembre 2026.</p><span class="src">Decreti 67 e 96/2025, 7/2026</span></div>
-      </div>
-
-      <div class="cmp">
-        <h3>Quanto costa un anno di lavoro, 2025</h3>
-        <div class="bars" role="list">
-          <div class="br" role="listitem"><span class="l">Dirigente Affari generali di Reggello, con l’interim del Settore finanziario</span><span class="t"><i style="width:100%"></i><b>€ 88.582</b></span></div>
-          <div class="br" role="listitem"><span class="l">Dirigente Servizi tecnici di Reggello</span><span class="t"><i style="width:84.2%"></i><b>€ 74.605</b></span></div>
-          <div class="br" role="listitem"><span class="l">Responsabile di servizio (EQ) di Reggello</span><span class="t"><i class="g" style="width:51.4%"></i><b>€ 45.492</b></span></div>
-        </div>
-        <p class="src" style="margin-top:12px">Stipendio tabellare, indennità, retribuzione di posizione e di risultato. Per l’EQ è preso come esempio il responsabile del servizio istruzione e cultura. Fonte: Allegato A all’accesso agli atti prot. 22997/2026.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band now" id="ora" aria-labelledby="h-ora">
-    <div class="wrap grid">
-      <div>
-        <h2 id="h-ora">Cosa succede adesso</h2>
-        <p>I due dirigenti sono stati assunti a dicembre 2023 con contratti a termine, legati al mandato del Sindaco. Il mandato scade nella primavera 2027. Invece di chiudere l’esperienza, l’amministrazione vuole raddoppiare la posta:</p>
-        <ul class="points">
-          <li><b>Concorsi per due dirigenti a tempo indeterminato</b>, con nuovi capitoli di bilancio dal 1° maggio 2027. Lo dice la relazione tecnica alla variazione di bilancio del 16 novembre 2026.</li>
-          <li><b>«A invarianza di spesa»</b>, scrive il Comune. Vuol dire che lo stesso costo che contestiamo diventa fisso per sempre, a carico anche delle prossime amministrazioni.</li>
-          <li><b>Una scelta fatta a fine mandato</b>, che lega le mani a chi governerà Reggello dopo le elezioni.</li>
-          <li><b>Proroghe su proroghe:</b> l’interim del Settore finanziario è stato prorogato tre volte in un anno e mezzo. Se il Comune ha funzionato così per diciotto mesi, a che serve un terzo dirigente?</li>
-        </ul>
-      </div>
-      <div class="quote">
-        <blockquote>«Il 30 dicembre 2026 […] noi faremo lì il bilancio»</blockquote>
-        <p style="font-size:16px">Così rispondeva il Sindaco in consiglio comunale il 23 dicembre 2024 all’interrogazione di Fratelli d’Italia. Aveva spiegato che la riorganizzazione era pensata per i progetti del PNRR. Il PNRR si chiude, ma al posto di quel bilancio arrivano i concorsi a tempo indeterminato.</p>
-        <span class="src">Trascrizione del consiglio comunale del 23/12/2024, interrogazione n. 46</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="cronologia" aria-labelledby="h-tl">
-    <div class="wrap">
-      <h2 id="h-tl">Come ci siamo arrivati</h2>
-      <ol class="tl">
-        <li><time>18 mag 2023</time><p>Il DUP 2023-2025 mette tra gli obiettivi strategici la reintroduzione della dirigenza.<span class="src">Delibera di consiglio n. 39/2023</span></p></li>
-        <li><time>giu–nov 2023</time><p>La Giunta approva la nuova macrostruttura con tre settori dirigenziali e la pesatura delle posizioni: 30.000 € di indennità per gli Affari generali, 20.000 € per tecnico e finanziario.<span class="src">Delibere di Giunta n. 68, 98 e 145/2023</span></p></li>
-        <li><time>20–28 nov 2023</time><p>Gli avvisi per i due posti sono riservati al solo personale interno. Otto giorni dopo la pubblicazione i requisiti di ammissione vengono ampliati con una rettifica.<span class="src">Determine UCVV n. 821, 822, 845 e 846/2023</span></p></li>
-        <li><time>28 dic 2023</time><p>Due funzionari del Comune diventano dirigenti a contratto (art. 110 TUEL) fino alla fine del mandato del Sindaco. Il Segretario generale guida il Settore finanziario.<span class="src">Decreti del Sindaco n. 104 e 106/2023</span></p></li>
-        <li><time>22 mar 2024</time><p>Il consigliere Bartolini presenta un esposto alla Corte dei conti e all’ANAC sulle procedure di selezione e sulla pesatura delle posizioni.</p></li>
-        <li><time>23 dic 2024</time><p>In consiglio, l’interrogazione di Fratelli d’Italia chiede che cosa sia cambiato dopo un anno di dirigenza. Il Sindaco rimanda ogni valutazione a fine 2026.<span class="src">Interrogazione n. 46</span></p></li>
-        <li><time>19 mag 2025</time><p>Il Segretario lascia Reggello: il Settore finanziario resta senza dirigente e va ad interim al dirigente Affari generali, con un’indennità aggiuntiva.<span class="src">Decreto n. 41/2025</span></p></li>
-        <li><time>lug 2025 – gen 2026</time><p>L’interim viene prorogato tre volte, l’ultima fino al 31 dicembre 2026.<span class="src">Decreti n. 67 e 96/2025, n. 7/2026</span></p></li>
-        <li><time>16 set 2026</time><p>Il Comune risponde all’accesso agli atti con il dettaglio dei compensi di dirigenti ed EQ.<span class="src">Prot. 22997/2026</span></p></li>
-        <li class="hot"><time>16 nov 2026</time><p>Nella variazione di bilancio compaiono i concorsi per due dirigenti a tempo indeterminato dal 1° maggio 2027.<span class="src">Proposta di delibera n. 2805/2026, relazione tecnica (Allegato A)</span></p></li>
-      </ol>
     </div>
   </section>
 
   <section class="band now" id="richieste" aria-labelledby="h-pet">
     <div class="doc">
-      <h2 id="h-pet">Cosa chiediamo con la raccolta firme</h2>
-      <p class="to">Al Sindaco del Comune di Reggello<br>Alla Giunta comunale<br>Al Presidente del Consiglio comunale</p>
-      <p>Noi sottoscritti riteniamo che la dirigenza introdotta nel Comune di Reggello sia una spesa inutile per un ente delle nostre dimensioni, e chiediamo:</p>
+      <h2 id="h-pet">Cosa chiediamo</h2>
+      <p class="to">Al Sindaco, alla Giunta e al Consiglio comunale di Reggello</p>
       <ol>
-        <li>di non bandire concorsi per dirigenti a tempo indeterminato e di ritirare la previsione dei due nuovi posti dirigenziali dal 1° maggio 2027;</li>
-        <li>di non prorogare oltre il 31 dicembre 2026 l’incarico ad interim del Settore finanziario e di non prorogare gli incarichi dirigenziali oltre la scadenza del mandato;</li>
-        <li>di tornare a un’organizzazione basata sui responsabili di servizio (Elevate Qualificazioni), meno costosa;</li>
-        <li>di presentare in consiglio comunale il bilancio pubblico promesso: quanto è costata la dirigenza dal 2024 e quali risultati ha prodotto;</li>
-        <li>di lasciare ogni scelta strutturale sull’organizzazione del Comune alla prossima amministrazione, eletta dai cittadini;</li>
-        <li>di destinare le risorse risparmiate a servizi concreti: strade, scuole e frazioni.</li>
+        <li>Nessuna proroga degli incarichi dei dirigenti.</li>
+        <li>Nessun concorso per dirigenti a tempo indeterminato.</li>
+        <li>Tornare a un’organizzazione con i responsabili di servizio, come prima, meno costosa.</li>
+        <li>Usare i soldi risparmiati per strade, scuole e frazioni.</li>
       </ol>
       <p>Le firme saranno consegnate al Sindaco e presentate in consiglio comunale dal consigliere Oleg Bartolini.</p>
-      <div class="byrow"><span class="logo lg" data-logo>Simbolo<br>FdI</span><p class="sign">Fratelli d’Italia Reggello · Oleg Bartolini, capogruppo in consiglio comunale</p></div>
       <a class="back" href="#firma">Firma anche tu ↑</a>
-    </div>
-  </section>
-
-  <section class="band" id="fonti" aria-labelledby="h-fonti">
-    <div class="wrap">
-      <h2 id="h-fonti">Le fonti</h2>
-      <p class="lead">Tutti gli atti citati sono pubblici o sono stati ottenuti con l’accesso agli atti del consigliere comunale.</p>
-      <ul class="fonti">
-        <li>Risposta del Segretario generale all’accesso agli atti, prot. 22997 del 16/09/2026, con Allegato A (compensi 2024–2026)</li>
-        <li>Relazione tecnica alla variazione di bilancio 2026-2028, proposta n. 2805/2026, del 16/11/2026</li>
-        <li>Parere dei revisori dei conti, verbale n. 35 del 19/11/2026</li>
-        <li>Decreti del Sindaco n. 104 e 106 del 28/12/2023 (conferimento degli incarichi)</li>
-        <li>Decreti del Sindaco n. 41, 67 e 96/2025 e n. 7/2026 (interim del Settore finanziario)</li>
-        <li>Delibere di Giunta n. 68, 98 e 145/2023 e n. 54/2025</li>
-        <li>Relazione sulla performance 2024 del Comune di Reggello</li>
-        <li>Trascrizione del consiglio comunale del 23/12/2024</li>
-        <li>Compensi 2025 dei dirigenti del Comune di Figline e Incisa Valdarno</li>
-        <li>Esposto alla Corte dei conti e all’ANAC del 22/03/2024</li>
-      </ul>
     </div>
   </section>
 
   <section class="band now" id="domande" aria-labelledby="h-faq">
     <div class="wrap narrow">
       <h2 id="h-faq">Domande frequenti</h2>
-      <details><summary>È un attacco alle persone che fanno i dirigenti?</summary><p>No. Contestiamo una scelta politica e organizzativa, non chi ricopre gli incarichi. Per questo sul sito non trovi nomi, solo ruoli e cifre.</p></details>
-      <details><summary>Ma il Comune non ha bisogno di dirigenti per il PNRR?</summary><p>È la motivazione data dal Sindaco nel 2024. I progetti PNRR si chiudono nel 2026, mentre i concorsi riguardano posti a tempo indeterminato dal 2027: la motivazione non regge più. Avevamo proposto piuttosto un ufficio dedicato ai bandi e più personale operativo.</p></details>
+      <details><summary>È un attacco alle persone che fanno i dirigenti?</summary><p>No. Contestiamo una scelta politica e organizzativa, non chi ricopre gli incarichi. Per questo sul sito non trovi nomi.</p></details>
       <details><summary>Chi può firmare? Posso firmare due volte?</summary><p>Chiunque abbia a cuore Reggello. Chiediamo la frazione per contare quante firme arrivano da ogni parte del territorio. Ogni email vale una sola firma.</p></details>
       <details><summary>Il mio nome sarà pubblicato?</summary><p>No. Sul sito compare solo il totale. L’elenco dei firmatari viene consegnato soltanto al Comune insieme alla raccolta firme.</p></details>
       <details><summary>Che valore ha la firma online?</summary><p>È una raccolta firme politica: misura quanti cittadini chiedono di fermare questa scelta. Accanto alla raccolta online organizzeremo banchetti per firmare anche su carta.</p></details>
