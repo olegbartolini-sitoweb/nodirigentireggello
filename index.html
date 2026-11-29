@@ -212,6 +212,12 @@ footer{background:#111;color:#bdbdbd}
 .timbro{text-align:center}.mbr{display:none}@media(min-width:601px){.timbro{font-size:.66em;white-space:nowrap}}@media(max-width:600px){.mbr{display:inline}.timbro{line-height:1.1;padding:8px 22px 10px}}
 .hero{background:linear-gradient(90deg,rgba(14,14,14,.86) 0%,rgba(14,14,14,.7) 45%,rgba(14,14,14,.55) 100%),linear-gradient(180deg,transparent 60%,#111),url(img/comune.jpg) 62% 30%/cover no-repeat #111}
 @media(max-width:700px){.hero{background-image:linear-gradient(180deg,rgba(14,14,14,.66),rgba(14,14,14,.8) 45%,#111 72%),url(img/comune-m.jpg);background-position:0 0,62% 0;background-size:100% 100%,auto 620px;background-repeat:no-repeat}}
+.condividi{background:#111;color:#fff;text-align:center}.condividi h2{color:#fff}.condividi p{margin:0 auto 22px;color:#ddd;font-size:18px}
+.sharebig{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:560px;min-height:64px;padding:12px 24px;border:0;border-radius:14px;background:#e3242b;color:#fff;font:900 20px Montserrat,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(227,36,43,.35)}
+.sharebig svg{width:26px;height:26px;flex:none}.sharebig:hover{background:#c91d24}
+.shareopts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.shareopts[hidden]{display:none}
+.so{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;border:0;color:#fff;text-decoration:none;font:800 16px Montserrat,sans-serif;cursor:pointer}
+.so.wa{background:#1fa855}.so.fb{background:#1877f2}.so.cp{background:#fff;color:#111}
 .firmaqua{display:none}
 @media(max-width:960px){
 .firmaqua{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin-top:26px;border:0;border-radius:14px;background:#e3242b;color:#fff;font:900 24px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(227,36,43,.35)}
@@ -334,6 +340,19 @@ footer{background:#111;color:#bdbdbd}
         <li>Usare i soldi risparmiati per servizi e cura del territorio.</li>
       </ol>
       <a class="back" href="#firma">Firma anche tu ↑</a>
+    </div>
+  </section>
+
+  <section class="band condividi" id="condividi" aria-labelledby="h-cond">
+    <div class="wrap">
+      <h2 id="h-cond">Più siamo, più contiamo</h2>
+      <p>Ogni firma in più pesa. Manda il link a familiari, amici e gruppi di Reggello.</p>
+      <button type="button" class="sharebig" id="shareBig"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>Aiutami a far firmare, condividi la raccolta</button>
+      <div class="shareopts" id="shareOpts" hidden>
+        <a class="so wa" id="soWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="so fb" id="soFb" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button type="button" class="so cp" id="soCp">Copia il link</button>
+      </div>
     </div>
   </section>
 
@@ -474,6 +493,19 @@ document.querySelectorAll('a[href="#firma"]').forEach(a => a.addEventListener("c
   $("popWa").addEventListener("click", () => setTimeout(chiudi, 300));
   $("popIg").addEventListener("click", () => setTimeout(chiudi, 300));
   setTimeout(apri, 1500);
+}
+
+/* Pulsante condividi la raccolta */
+{
+  const link = CONFIG.urlSito || location.href.split("#")[0];
+  const msg = "Reggello paga oltre 470.000€ per due dirigenti e ora vogliono prorogarli. Io ho firmato per fermarli, firma anche tu: ";
+  $("soWa").href = "https://wa.me/?text=" + encodeURIComponent(msg + link);
+  $("soFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
+  $("soCp").addEventListener("click", async () => { try { await navigator.clipboard.writeText(link); $("soCp").textContent = "Link copiato!"; } catch (e) { $("soCp").textContent = link; } });
+  $("shareBig").addEventListener("click", async () => {
+    if (navigator.share) { try { await navigator.share({ title: "Stop dirigenti Reggello", text: msg, url: link }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    $("shareOpts").hidden = false;
+  });
 }
 }
 </script>
