@@ -435,13 +435,12 @@ function apriModulo(e){ const sh = $("sheet"); if (getComputedStyle(fq).display 
 fq.addEventListener("click", apriModulo);
 document.querySelectorAll('a[href="#firma"]').forEach(a => a.addEventListener("click", apriModulo));
 
-/* Pop-up di benvenuto: una volta per visita */
+/* Pop-up di benvenuto: a ogni apertura del sito */
 {
   const pop = $("pop");
-  let visto = false; try { visto = sessionStorage.getItem("popVisto") === "1"; } catch (e) {}
   if (CONFIG.whatsapp) { const w = $("popWa"); w.href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Ciao Oleg, ti scrivo dal sito della raccolta firme sui dirigenti."); w.hidden = false; }
   let prima = null;
-  const chiudi = () => { pop.hidden = true; document.body.style.overflow = ""; try { sessionStorage.setItem("popVisto", "1"); } catch (e) {} if (prima) prima.focus(); };
+  const chiudi = () => { pop.hidden = true; document.body.style.overflow = ""; if (prima) prima.focus(); };
   const apri = () => { prima = document.activeElement; pop.hidden = false; document.body.style.overflow = "hidden"; pop.querySelector(".popbox").focus(); };
   $("popX").addEventListener("click", chiudi);
   $("popSkip").addEventListener("click", () => { chiudi(); const fq = $("firmaQua"); if (getComputedStyle(fq).display !== "none") fq.click(); else $("nome").focus(); });
@@ -449,7 +448,7 @@ document.querySelectorAll('a[href="#firma"]').forEach(a => a.addEventListener("c
   pop.addEventListener("keydown", e => { if (e.key === "Escape") chiudi(); });
   $("popFb").addEventListener("click", () => setTimeout(chiudi, 300));
   $("popWa").addEventListener("click", () => setTimeout(chiudi, 300));
-  if (!visto) setTimeout(apri, 1500);
+  setTimeout(apri, 1500);
 }
 }
 </script>
