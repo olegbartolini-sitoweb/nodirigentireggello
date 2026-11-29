@@ -218,6 +218,12 @@ footer{background:#111;color:#bdbdbd}
 .shareopts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.shareopts[hidden]{display:none}
 .so{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;border:0;color:#fff;text-decoration:none;font:800 16px Montserrat,sans-serif;cursor:pointer}
 .so.wa{background:#1fa855}.so.fb{background:#1877f2}.so.cp{background:#fff;color:#111}
+.grazie{align-items:center!important;padding:16px!important}.grazie .popbox{border-radius:18px!important;padding-top:26px;border-top-color:#1fa855}
+.okicon{width:72px;height:72px;border-radius:50%;background:#1fa855;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(31,168,85,.35)}.okicon svg{width:40px;height:40px}
+.grinv{font-weight:900;font-size:19px;color:#e3242b;margin:0 auto 6px}
+.grazie .poprow{display:flex;gap:10px;margin-top:10px}.grazie .poprow>*{flex:1}.grazie .poprow [hidden]{display:none}
+.popbtn.altre{background:#e3242b;border:0;cursor:pointer}.popbtn.copia{background:#111;border:0;cursor:pointer}
+.done .share .so{min-height:48px}.so.cpd{background:#111;color:#fff}
 .firmaqua{display:none}
 @media(max-width:960px){
 .firmaqua{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin-top:26px;border:0;border-radius:14px;background:#e3242b;color:#fff;font:900 24px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(227,36,43,.35)}
@@ -280,11 +286,11 @@ footer{background:#111;color:#bdbdbd}
       </div>
       <div class="done" id="doneBox" hidden>
         <h2>Grazie, la tua firma è registrata</h2>
-        <p>Ora aiutaci a far arrivare la raccolta firme a tutta Reggello.</p>
+        <p><b>Ora aiutami a far firmare altre persone:</b> manda il link ai tuoi contatti e nei gruppi di Reggello.</p>
         <div class="share">
-          <a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-          <a id="shFb" href="#" target="_blank" rel="noopener">Facebook</a>
-          <button id="shCopy" type="button">Copia il link</button>
+          <a class="so wa" id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="so fb" id="shFb" href="#" target="_blank" rel="noopener">Facebook</a>
+          <button class="so cpd" id="shCopy" type="button">Copia il link</button>
         </div>
       </div>
     </div>
@@ -392,6 +398,23 @@ footer{background:#111;color:#bdbdbd}
   </div>
 </div>
 
+<div class="pop grazie" id="grazie" hidden role="dialog" aria-modal="true" aria-labelledby="grTit">
+  <div class="popbox" tabindex="-1">
+    <button type="button" class="popx" id="grX" aria-label="Chiudi">×</button>
+    <div class="okicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="grTit">Grazie, la tua firma è registrata!</h2>
+    <p class="grinv">Ora aiutami a far firmare altre persone.</p>
+    <p class="poptxt">Bastano 10 secondi: manda il link ai tuoi contatti e nei gruppi di Reggello. Ogni condivisione porta nuove firme.</p>
+    <a class="popbtn wa" id="grWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.4z"/></svg>Condividi su WhatsApp</a>
+    <a class="popbtn fb" id="grFb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8z"/></svg>Condividi su Facebook</a>
+    <div class="poprow">
+      <button type="button" class="popbtn altre" id="grAltre">Altre app</button>
+      <button type="button" class="popbtn copia" id="grCp">Copia il link</button>
+    </div>
+    <button type="button" class="popskip" id="grChiudi">Chiudi</button>
+  </div>
+</div>
+
 <script>
 {
 /* ====== CONFIGURAZIONE: modifica solo questi valori ====== */
@@ -461,7 +484,7 @@ $("form").addEventListener("submit", async e => {
     const r = await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
     const d = await r.json();
     if (d.esito === "doppia") say("info", "Con questa email risulta già una firma: grazie per il sostegno!");
-    else if (d.esito === "ok") { if (typeof d.firme === "number") showCount(d.firme); $("formBox").hidden = true; $("doneBox").hidden = false; }
+    else if (d.esito === "ok") { if (typeof d.firme === "number") showCount(d.firme); $("formBox").hidden = true; $("doneBox").hidden = false; apriGrazie(); }
     else say("err", "Qualcosa non ha funzionato. Riprova tra qualche minuto.");
   } catch (err) { say("err", "Non è stato possibile inviare la firma. Controlla la connessione e riprova."); }
   finally { btn.disabled = false; btn.textContent = "Firmo: fermiamo i dirigenti"; }
@@ -506,6 +529,23 @@ document.querySelectorAll('a[href="#firma"]').forEach(a => a.addEventListener("c
     if (navigator.share) { try { await navigator.share({ title: "Stop dirigenti Reggello", text: msg, url: link }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     $("shareOpts").hidden = false;
   });
+}
+
+/* Finestra di ringraziamento dopo la firma */
+function apriGrazie(){
+  const g = $("grazie"), link = CONFIG.urlSito || location.href.split("#")[0];
+  const msg = "Reggello paga oltre 470.000€ per due dirigenti e ora vogliono prorogarli. Io ho firmato per fermarli, firma anche tu: ";
+  $("grWa").href = "https://wa.me/?text=" + encodeURIComponent(msg + link);
+  $("grFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
+  if (!navigator.share) $("grAltre").hidden = true;
+  const chiudi = () => { g.hidden = true; document.body.style.overflow = ""; $("doneBox").scrollIntoView({block:"center"}); };
+  $("grX").onclick = chiudi; $("grChiudi").onclick = chiudi;
+  g.onclick = e => { if (e.target === g) chiudi(); };
+  g.onkeydown = e => { if (e.key === "Escape") chiudi(); };
+  $("grCp").onclick = async () => { try { await navigator.clipboard.writeText(link); $("grCp").textContent = "Link copiato!"; } catch (e) { $("grCp").textContent = link; } };
+  $("grAltre").onclick = async () => { try { await navigator.share({ title: "Stop dirigenti Reggello", text: msg, url: link }); } catch (e) {} };
+  $("pop").hidden = true;
+  g.hidden = false; document.body.style.overflow = "hidden"; g.querySelector(".popbox").focus();
 }
 }
 </script>
